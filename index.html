@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#233c7b">
+  <title>Tabla periódica · Actividad interactiva</title>
+  <meta name="description" content="Clasifica los elementos de la tabla periódica y coloca en su lugar los elementos sueltos.">
+  <link rel="preload" href="fonts/lato-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/tabla.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#actividad">Saltar a la actividad</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <rect x="3" y="3" width="34" height="34" rx="8" fill="none" stroke="currentColor" stroke-width="2.6"/>
+          <text x="20" y="26" text-anchor="middle" font-size="15" font-weight="900" fill="currentColor" font-family="Lato, system-ui, sans-serif">Tp</text>
+          <circle cx="31" cy="9" r="4.2" fill="#f6a62e"/>
+        </svg>
+        <div>
+          <h1>Tabla periódica</h1>
+          <p class="brand-sub">Actividad interactiva de química</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-ghost" id="pt-solution" type="button">Ver solución</button>
+        <button class="btn btn-primary" id="pt-check" type="button">
+          Comprobar
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="actividad" tabindex="-1">
+    <!-- Barra de herramientas: se queda arriba al desplazarse, para cambiar de tipo sin perder la tabla -->
+    <section class="toolbar" aria-label="Herramientas para clasificar">
+      <div class="wrap toolbar-inner">
+        <label class="field">
+          <span class="field-label">Clasificar por</span>
+          <select id="pt-scheme">
+            <option value="tipo">Tipo de elemento</option>
+            <option value="familia">Familia química</option>
+            <option value="bloque">Bloque (s, p, d, f)</option>
+            <option value="estado">Estado físico a 25 °C</option>
+          </select>
+        </label>
+        <div class="palette" id="pt-palette" role="group" aria-label="Tipo con el que vas a pintar"></div>
+      </div>
+      <div class="wrap">
+        <p class="cat-desc" id="pt-cat-desc"></p>
+      </div>
+    </section>
+
+    <div class="wrap content">
+      <section class="pt-score" id="pt-score" hidden aria-label="Resultado"></section>
+
+      <section class="card board" aria-labelledby="board-title">
+        <div class="board-head">
+          <h2 id="board-title">Clasifica y completa la tabla</h2>
+          <p class="instr">
+            Elige un tipo arriba y toca los elementos que pertenecen a él (con el mouse puedes mantener presionado y arrastrar).
+            Luego arrastra cada elemento suelto hasta su casilla vacía, o tócalo y toca la casilla.
+          </p>
+          <p class="note" id="pt-scheme-note"></p>
+        </div>
+        <div class="pt-scroll">
+          <div class="pt-grid" id="pt-grid"></div>
+        </div>
+        <p class="pt-info" id="pt-info"></p>
+      </section>
+
+      <!-- Bandeja fija abajo de la pantalla mientras se ve la tabla: así siempre hay
+           una ficha y una casilla a la vista al mismo tiempo para arrastrar -->
+      <section class="tray-dock" aria-labelledby="tray-title">
+        <div class="tray-head">
+          <h2 id="tray-title">Elementos sin colocar</h2>
+          <span class="tray-count" id="pt-placed"></span>
+        </div>
+        <div class="pt-tray" id="pt-tray"></div>
+      </section>
+
+      <div class="lower">
+        <aside class="card options" aria-labelledby="options-title">
+          <h2 id="options-title">Opciones</h2>
+          <div class="field">
+            <span class="field-label" id="loose-label">Elementos que se quitan de la tabla</span>
+            <div class="seg" id="pt-loose-n" role="group" aria-labelledby="loose-label"></div>
+          </div>
+          <label class="check"><input type="checkbox" id="pt-show-z"> Mostrar el número atómico en las fichas</label>
+          <div class="options-actions">
+            <button class="btn btn-secondary" id="pt-new" type="button">Otros elementos</button>
+            <button class="btn btn-ghost-dark" id="pt-clear" type="button">Borrar colores</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Algunos elementos aceptan dos respuestas porque los libros los clasifican de forma distinta (por ejemplo, el polonio y el astato, o el lantano y el lutecio en los bloques).</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="pt-toast" role="status"></div>
+  <div class="confetti-layer" id="confetti" aria-hidden="true"></div>
+</body>
+</html>
